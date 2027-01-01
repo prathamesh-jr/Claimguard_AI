@@ -1,0 +1,369 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Surface & Shadow Tokens */
+  --neu-bg: #e8eef5;
+  --neu-surface: #ecf1f8;
+  --neu-shadow-dark: #c3cedd;
+  --neu-shadow-dark-lg: #bcc8d9;
+  --neu-shadow-light: #ffffff;
+
+  /* Fluid Modular Type Scale */
+  --type-display: clamp(2.05rem, 4.2vw + 0.95rem, 3.85rem);
+  --type-h1: clamp(1.375rem, 1.9vw + 0.85rem, 2.25rem);
+  --type-h2: clamp(1.125rem, 1.1vw + 0.8rem, 1.65rem);
+  --type-h3: clamp(0.95rem, 0.4vw + 0.85rem, 1.15rem);
+  --type-kpi: clamp(1.35rem, 1.4vw + 0.85rem, 2.15rem);
+  --type-body: clamp(0.875rem, 0.2vw + 0.82rem, 0.975rem);
+  --type-small: clamp(0.75rem, 0.12vw + 0.72rem, 0.8125rem);
+  --type-micro: 0.6875rem;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background-color: var(--neu-bg);
+    color: #0f172a;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #6366f1;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Modular Type Scale Utility Classes */
+  .type-display {
+    font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+    font-size: var(--type-display);
+    line-height: 1.07;
+    letter-spacing: -0.032em;
+    font-weight: 800;
+  }
+  .type-h1 {
+    font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+    font-size: var(--type-h1);
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+    font-weight: 800;
+  }
+  .type-h2 {
+    font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+    font-size: var(--type-h2);
+    line-height: 1.24;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+  .type-h3 {
+    font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+    font-size: var(--type-h3);
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    font-weight: 700;
+  }
+  .type-kpi {
+    font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+    font-size: var(--type-kpi);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .type-body {
+    font-size: var(--type-body);
+    line-height: 1.6;
+  }
+  .type-small {
+    font-size: var(--type-small);
+    line-height: 1.45;
+  }
+  .type-micro {
+    font-size: var(--type-micro);
+    line-height: 1.3;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  /* Neumorphic Surfaces */
+  .neu-card {
+    background: linear-gradient(145deg, #f2f6fb, #e3eaf3);
+    box-shadow: 8px 8px 18px var(--neu-shadow-dark), -8px -8px 18px var(--neu-shadow-light);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 220ms ease;
+  }
+
+  .neu-card-lg {
+    background: linear-gradient(145deg, #f4f8fc, #e1e8f2);
+    box-shadow: 14px 14px 32px var(--neu-shadow-dark-lg), -14px -14px 32px var(--neu-shadow-light);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+  }
+
+  .neu-card-sm {
+    background: linear-gradient(145deg, #f2f6fb, #e3eaf3);
+    box-shadow: 4px 4px 10px var(--neu-shadow-dark), -4px -4px 10px var(--neu-shadow-light);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+  }
+
+  /* Hover Lift + Cursor Sheen Surface */
+  .neu-spotlight {
+    position: relative;
+    overflow: hidden;
+  }
+  .neu-spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(99, 102, 241, 0.11),
+      rgba(255, 255, 255, 0.35) 35%,
+      transparent 70%
+    );
+    transition: opacity 280ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .neu-spotlight:hover::before {
+      opacity: 1;
+    }
+    .neu-spotlight:hover {
+      transform: translateY(-2px);
+      box-shadow: 11px 11px 22px var(--neu-shadow-dark-lg), -11px -11px 22px var(--neu-shadow-light);
+    }
+  }
+
+  /* Recessed Wells & Inputs */
+  .neu-inset {
+    background: #e6ecf4;
+    box-shadow: inset 4px 4px 9px var(--neu-shadow-dark), inset -4px -4px 9px var(--neu-shadow-light);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+  }
+
+  .neu-inset-sm {
+    background: #e5ecf4;
+    box-shadow: inset 2px 2px 5px var(--neu-shadow-dark), inset -2px -2px 5px var(--neu-shadow-light);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+  }
+
+  .neu-input {
+    width: 100%;
+    border-radius: 0.75rem;
+    background: #e6ecf4;
+    color: #0f172a;
+    box-shadow: inset 3px 3px 7px var(--neu-shadow-dark), inset -3px -3px 7px var(--neu-shadow-light);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    transition: box-shadow 200ms ease, border-color 200ms ease, background-color 200ms ease;
+  }
+  .neu-input::placeholder {
+    color: #64748b;
+  }
+  .neu-input:focus {
+    outline: none;
+    background: #eef3f9;
+    border-color: rgba(99, 102, 241, 0.55);
+    box-shadow: inset 2px 2px 5px #c5d0df, inset -2px -2px 5px #ffffff, 0 0 0 3px rgba(99, 102, 241, 0.16);
+  }
+
+  /* Tactile Buttons */
+  .neu-btn {
+    background: linear-gradient(145deg, #f3f7fc, #e1e8f2);
+    box-shadow: 5px 5px 12px var(--neu-shadow-dark), -5px -5px 12px var(--neu-shadow-light);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    color: #1e293b;
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 180ms ease,
+      color 180ms ease;
+  }
+  .neu-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 7px 7px 15px var(--neu-shadow-dark-lg), -7px -7px 15px var(--neu-shadow-light);
+    color: #0f172a;
+  }
+  .neu-btn:active:not(:disabled) {
+    transform: translateY(0px) scale(0.985);
+    box-shadow: inset 3px 3px 7px var(--neu-shadow-dark), inset -3px -3px 7px var(--neu-shadow-light);
+  }
+
+  .neu-btn-primary {
+    background: linear-gradient(145deg, #6366f1, #4338ca);
+    color: #ffffff;
+    border: 1px solid rgba(165, 180, 252, 0.45);
+    box-shadow: 6px 6px 14px rgba(67, 56, 202, 0.32), -4px -4px 12px rgba(255, 255, 255, 0.85);
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 200ms ease,
+      filter 200ms ease;
+  }
+  .neu-btn-primary:hover:not(:disabled) {
+    transform: translateY(-1.5px);
+    filter: brightness(1.05);
+    box-shadow: 8px 8px 18px rgba(67, 56, 202, 0.4), -5px -5px 14px rgba(255, 255, 255, 0.9);
+  }
+  .neu-btn-primary:active:not(:disabled) {
+    transform: translateY(0px) scale(0.98);
+    box-shadow: inset 3px 3px 8px rgba(30, 27, 75, 0.45), inset -2px -2px 6px rgba(165, 180, 252, 0.35);
+  }
+
+  .neu-btn-dark {
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    color: #f8fafc;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    box-shadow: 6px 6px 14px rgba(15, 23, 42, 0.28), -4px -4px 10px rgba(255, 255, 255, 0.8);
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
+  }
+  .neu-btn-dark:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 8px 8px 18px rgba(15, 23, 42, 0.35), -5px -5px 12px rgba(255, 255, 255, 0.85);
+  }
+  .neu-btn-dark:active:not(:disabled) {
+    transform: scale(0.985);
+    box-shadow: inset 3px 3px 7px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Soft Icon Well */
+  .neu-icon-well {
+    background: linear-gradient(145deg, #eef3f9, #e1e8f2);
+    box-shadow: 4px 4px 9px var(--neu-shadow-dark), -4px -4px 9px var(--neu-shadow-light);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+  }
+
+  /* Soft Badge Pill */
+  .neu-pill {
+    background: linear-gradient(145deg, #f3f7fc, #e4ebf4);
+    box-shadow: 3px 3px 7px var(--neu-shadow-dark), -3px -3px 7px var(--neu-shadow-light);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+  }
+
+  /* Safe area helper for mobile bottom nav */
+  .pb-safe {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* Soft subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #e5ecf4;
+}
+::-webkit-scrollbar-thumb {
+  background: #b8c6d8;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Subtle dot pattern for hero background */
+.neu-dot-grid {
+  background-image: radial-gradient(rgba(100, 116, 139, 0.16) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* Hide scrollbar on horizontal mobile tab strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Micro Animations */
+@keyframes neu-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-neu-rise {
+  animation: neu-rise 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Desktop Cursor Microinteraction Elements */
+.cg-cursor-dot,
+.cg-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  border-radius: 9999px;
+  will-change: transform, opacity, width, height;
+  transition: opacity 220ms ease;
+}
+
+.cg-cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: #4f46e5;
+  box-shadow: 0 0 10px rgba(79, 70, 229, 0.5);
+}
+
+.cg-cursor-ring {
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid rgba(79, 70, 229, 0.36);
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.08) 0%, transparent 72%);
+  backdrop-filter: blur(0.5px);
+  transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    background-color 220ms ease,
+    opacity 220ms ease;
+}
+
+.cg-cursor-ring.is-hover {
+  width: 52px;
+  height: 52px;
+  border-color: rgba(79, 70, 229, 0.58);
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.14) 0%, rgba(255, 255, 255, 0.1) 60%, transparent 75%);
+}
+
+.cg-cursor-ring.is-pressed {
+  width: 24px;
+  height: 24px;
+  border-color: rgba(67, 56, 202, 0.85);
+  background: radial-gradient(circle, rgba(79, 70, 229, 0.22) 0%, transparent 75%);
+}
+
+.cg-cursor-ring.is-hidden,
+.cg-cursor-dot.is-hidden {
+  opacity: 0;
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cg-cursor-dot,
+  .cg-cursor-ring {
+    display: none !important;
+  }
+}
